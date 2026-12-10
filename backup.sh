@@ -29,9 +29,21 @@ if [ "$(ls -A "$directory_path" | wc -l )" -eq 0 ]; then
 	
 fi
 #get name of directory to be archived
-directory_name=$ (basename "$directory_path")
+directory_name=$(basename "$directory_path")
 #get parent of directory
-parent_directory=$(diename "$directory_path")
+parent_directory=$(dirname "$directory_path")
 #get current date 
 current_date=$(date +%Y-%m-%d)
 
+#create archive name 
+archive_file_name="${directory_name}_${current_date}_.tar.gz"
+#backup directory to the archive 
+tar -czf "$archive_file_name" -C "$parent_directory" "$directory_name"
+#check if backup worked 
+if [ $? -eq 0 ]; then
+	#confirm worked successfully to user
+	echo -e "\n'$directory_path' backed up to '$archive_file_name'\n"
+else
+	#warn that did no work
+	echo -e "\nError: 'directory_path' could not be backed up\n"
+fi
